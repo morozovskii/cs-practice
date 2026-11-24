@@ -5,7 +5,7 @@ def parse_record(line: str) -> dict:
         raise ValueError(f"Неверное количество полей: ожидалось 3, найдено {len(parts)} в строке '{line}'")
 
     city, temp_str, date = parts
-    city = city.strip()
+    city = city.strip() #strip убирает лишние символы
     date = date.strip()
     temp_str = temp_str.strip()
 
@@ -14,7 +14,6 @@ def parse_record(line: str) -> dict:
     if not date:
         raise ValueError("Дата не может быть пустой")
 
-    # Поддержка запятой вместо точки
     temp_str = temp_str.replace(",", ".")
 
     try:
@@ -31,12 +30,11 @@ def read_valid(lines: list[str]) -> list[dict]:
     for line in lines:
         line = line.strip()
         if not line:
-            continue  # пустые строки не считаются ошибками
+            continue  
         try:
             record = parse_record(line)
             result.append(record)
         except ValueError:
-            # Пропускаем строки, которые не удалось распарсить
             continue
     return result
 
@@ -48,7 +46,7 @@ def average_by_city(records: list[dict]) -> dict:
 
     for r in records:
         c = r["city"]
-        t = r["temperature"]  # используем правильный ключ
+        t = r["temperature"]  
 
         totals[c] = totals.get(c, 0.0) + t
         counts[c] = counts.get(c, 0) + 1
