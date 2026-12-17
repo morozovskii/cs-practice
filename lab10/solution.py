@@ -3,93 +3,77 @@ import numpy as np
 
 
 
-def make_table(rows: int, columns: int) -> np.ndarray:
+def make_table(rows: int, columns: int) -> list:
     arr = np.arange(rows * columns)
     matrix = arr.reshape(rows, columns)
-    return matrix
+    return matrix.tolist()
 
 
-result = make_table(3, 4)
-print(result)
+def rectangle(matrix, row_start, row_stop, column_start, column_stop) -> list:
+    matrix = np.asarray(matrix)
 
-
-
-def rectangle(matrix, row_start, row_stop, column_start, column_stop) -> np.ndarray:
     matrix_new = matrix[row_start:row_stop, column_start:column_stop]
-    return matrix_new
+    return matrix_new.tolist()
 
 
-result_2 = rectangle(result, 1, 3, 2, 4)
-print(result_2)
 
 
-def replace_rectangle(matrix, row_start, row_stop, column_start, column_stop, value) -> np.ndarray:
-    matrix_new2 = matrix.copy()
+def replace_rectangle(matrix, row_start, row_stop, column_start, column_stop, value) -> list:
+    matrix_new2 = np.asarray(matrix).copy()
+
     matrix_new2[row_start:row_stop, column_start:column_stop] = value
-    return matrix_new2
-
-
-result_3 = replace_rectangle(result, 1, 3, 2, 4, 99)
-print(result_3)
+    return matrix_new2.tolist()
 
 
 
-def matrix_vector_product(matrix, vector) -> np.ndarray:
-    return matrix @ vector
 
+def matrix_vector_product(matrix, vector) -> list:
+    matrix = np.asarray(matrix)
+    vector = np.asarray(vector)
 
-vector = np.array([1, 2, 3, 4])
-result_4 = matrix_vector_product(result, vector)
-print(result_4)
-
-
-
-def matrix_multiply(left, right) -> np.ndarray:
-    return left @ right
-
-
-a = make_table(2, 3)
-b = make_table(3, 4)
-print(matrix_multiply(a, b))
+    result = matrix @ vector
+    return result.tolist()
 
 
 
-def transpose_matrix(matrix) -> np.ndarray:
+
+def matrix_multiply(left, right) -> list:
+    left = np.asarray(left)
+    right = np.asarray(right)
+
+    result = left @ right
+    return result.tolist()
+
+
+
+
+def transpose_matrix(matrix) -> list:
+    matrix = np.asarray(matrix)
+
     matrix_new = matrix.T
-    return matrix_new
-
-
-result_5 = transpose_matrix(result)
-print(result_5)
+    return matrix_new.tolist()
 
 
 
-def solve_system(matrix, vector) -> np.ndarray:
+
+def solve_system(matrix, vector) -> list:
+    matrix = np.asarray(matrix)
+    vector = np.asarray(vector)
+
     result = np.linalg.solve(matrix, vector)
     result = np.round(result, 6)
-    return result
 
-
-A = np.array([[2, 1], [1, -1]])
-b = np.array([7, 1])
-result_6 = solve_system(A, b)
-print(result_6)
+    return result.tolist()
 
 
 
-def tensor_channel_mean(tensor) -> np.ndarray:
+
+def tensor_channel_mean(tensor) -> list:
     tensor_new = np.asarray(tensor)
+
     result = tensor_new.mean(axis=-1)
-    return result
+    return result.tolist()
 
-
-tensor = np.array([
-    [[10, 20, 30], [40, 50, 60]],
-    [[70, 80, 90], [100, 110, 120]]
-])
-
-result_7 = tensor_channel_mean(tensor)
-print(result_7)
 
 
 
@@ -99,7 +83,3 @@ def point_distance(first, second) -> float:
 
     result = np.linalg.norm(point1 - point2)
     return round(float(result), 6)
-
-
-result_8 = point_distance([0, 0], [3, 4])
-print(result_8)
